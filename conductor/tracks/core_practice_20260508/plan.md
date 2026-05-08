@@ -9,13 +9,13 @@
 - [x] Task: Unit tests for problem generator. (0decac3)
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Core State & Utilities' (Protocol in workflow.md) (ca43a9e)
 
-## Phase 2: Settings View
+## Phase 2: Settings View [checkpoint: d171670]
 - [x] Task: Implement the Settings screen UI components. (ca43a9e)
     - [x] Practice type selector. (ca43a9e)
     - [x] Number rules (digit counts, carrying toggle). (ca43a9e)
     - [x] Question count selection. (ca43a9e)
 - [x] Task: Connect UI to reactive state using Svelte runes. (b960044)
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md) (d171670)
 
 ## Phase 3: Exercise Interaction
 - [ ] Task: Implement the Practice view.
