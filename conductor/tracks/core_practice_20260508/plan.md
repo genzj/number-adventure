@@ -26,7 +26,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Exercise Interaction' (Protocol in workflow.md) (881aa39)
 
 ## Phase 4: Summary & Review
-- [ ] Task: Implement the Round Summary view with score gauge and stats.
-- [ ] Task: Implement the Review Answers view with filtering (All/Correct/Incorrect).
-- [ ] Task: Implement "Play Again" and "Change Settings" navigation.
+- [x] Task: Implement the Round Summary view with score gauge and stats. (c7878c3)
+- [x] Task: Implement the Review Answers view with filtering (All/Correct/Incorrect). (c7878c3)
+- [x] Task: Implement "Play Again" and "Change Settings" navigation. (c7878c3)
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Summary & Review' (Protocol in workflow.md)
