@@ -1,7 +1,7 @@
 # Implementation Plan - Implement Core Practice Logic and Settings
 
 ## Phase 1: Core State & Utilities
-- [ ] Task: Define TypeScript interfaces for `PracticeSettings`, `Problem`, and `RoundResult`.
+- [x] Task: Define TypeScript interfaces for `PracticeSettings`, `Problem`, and `RoundResult`. (6f29fb9)
 - [ ] Task: Implement math problem generation logic.
     - [ ] Add utility for generating random numbers with specific digit counts.
     - [ ] Add logic for addition/multiplication carrying constraints.
