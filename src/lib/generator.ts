@@ -42,7 +42,7 @@ function hasCarryingMultiplication(a: number, b: number): boolean {
       if (parseInt(sA[i]) * parseInt(sB[j]) >= 10) return true;
     }
   }
-  // Also check if adding partial products carries? 
+  // Also check if adding partial products carries?
   // For kids, "no carrying" multiplication usually means each digit product < 10.
   return false;
 }
@@ -70,7 +70,8 @@ export function generateProblem(settings: PracticeSettings): Problem {
       case 'subtraction':
         operator = '-';
         answer = left - right;
-        isValid = (left >= right) && (settings.allowCarrying || !hasBorrowingSubtraction(left, right));
+        isValid =
+          left >= right && (settings.allowCarrying || !hasBorrowingSubtraction(left, right));
         break;
       case 'multiplication':
         operator = '×';
@@ -83,7 +84,7 @@ export function generateProblem(settings: PracticeSettings): Problem {
           isValid = false;
         } else {
           answer = left / right;
-          isValid = (left % right === 0) && (left >= right);
+          isValid = left % right === 0 && left >= right;
         }
         break;
     }

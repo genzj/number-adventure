@@ -4,12 +4,15 @@
   let { session }: { session: PracticeSession } = $props();
 
   const problem = $derived(session.currentProblem);
-  const progressText = $derived(`Question ${session.currentIndex + 1} of ${session.currentRound?.problems.length}`);
+  const progressText = $derived(
+    `Question ${session.currentIndex + 1} of ${session.currentRound?.problems.length}`
+  );
 </script>
 
 <div class="practice-container">
   <div class="progress-badge">
-    <span class="star">★</span> {progressText}
+    <span class="star">★</span>
+    {progressText}
   </div>
 
   {#if problem}
@@ -32,7 +35,7 @@
 
     <div class="interaction-area">
       {#if !session.showAnswer}
-        <button class="primary-btn show-btn" onclick={() => session.showAnswer = true}>
+        <button class="primary-btn show-btn" onclick={() => (session.showAnswer = true)}>
           Show Answer <span class="icon">👁</span>
         </button>
       {:else}
@@ -88,7 +91,7 @@
     gap: 1.5rem;
     width: 100%;
     max-width: 500px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
   }
 
   .expression {
@@ -140,7 +143,8 @@
     align-items: center;
   }
 
-  .primary-btn, .secondary-btn {
+  .primary-btn,
+  .secondary-btn {
     padding: 1rem 2rem;
     border-radius: 1rem;
     font-size: 1.25rem;

@@ -1,10 +1,21 @@
 <script lang="ts">
   import type { PracticeSession } from './session.svelte';
 
-  let { session, onPlayAgain, onChangeSettings, onReviewAnswers }: 
-      { session: PracticeSession, onPlayAgain?: () => void, onChangeSettings?: () => void, onReviewAnswers?: () => void } = $props();
+  let {
+    session,
+    onPlayAgain,
+    onChangeSettings,
+    onReviewAnswers
+  }: {
+    session: PracticeSession;
+    onPlayAgain?: () => void;
+    onChangeSettings?: () => void;
+    onReviewAnswers?: () => void;
+  } = $props();
 
-  const score = $derived(session.currentRound?.score || { correct: 0, incorrect: 0, percentage: 0 });
+  const score = $derived(
+    session.currentRound?.score || { correct: 0, incorrect: 0, percentage: 0 }
+  );
 </script>
 
 <div class="summary-container">
@@ -106,7 +117,8 @@
     border: 2px solid #e0f7f5;
   }
 
-  .stat-card.correct .icon, .stat-card.correct .number {
+  .stat-card.correct .icon,
+  .stat-card.correct .number {
     color: #64d2c1;
   }
 
@@ -115,7 +127,8 @@
     border: 2px solid #ffb7d5;
   }
 
-  .stat-card.incorrect .icon, .stat-card.incorrect .number {
+  .stat-card.incorrect .icon,
+  .stat-card.incorrect .number {
     color: #ffb7d5;
   }
 

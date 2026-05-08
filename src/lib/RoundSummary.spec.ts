@@ -14,11 +14,11 @@ describe('RoundSummary.svelte (JSDOM)', () => {
     session.startNewRound();
     // Simulate finishing a round
     if (session.currentRound) {
-        session.currentRound.score = { correct: 8, incorrect: 2, percentage: 80 };
+      session.currentRound.score = { correct: 8, incorrect: 2, percentage: 80 };
     }
-    
+
     render(RoundSummary, { session });
-    
+
     expect(screen.getByText('Awesome Job!')).toBeInTheDocument();
     expect(screen.getByText('8')).toBeInTheDocument();
     expect(screen.getByText('2')).toBeInTheDocument();

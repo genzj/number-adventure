@@ -28,11 +28,18 @@
 <main>
   <header>
     {#if currentView !== 'home'}
-      <button class="back-btn" onclick={() => currentView = 'home'}>‹</button>
+      <button class="back-btn" onclick={() => (currentView = 'home')}>‹</button>
       <div class="nav-tabs">
-        <button class={currentView === 'home' ? 'active' : ''} onclick={() => currentView = 'home'}>Home</button>
-        <button class={currentView === 'settings' ? 'active' : ''} onclick={() => currentView = 'settings'}>Settings</button>
-        <button class={currentView === 'summary' || currentView === 'review' ? 'active' : ''} disabled={!practiceSession.isFinished} onclick={() => currentView = 'summary'}>Summary</button>
+        <button onclick={() => (currentView = 'home')}>Home</button>
+        <button
+          class={currentView === 'settings' ? 'active' : ''}
+          onclick={() => (currentView = 'settings')}>Settings</button
+        >
+        <button
+          class={currentView === 'summary' || currentView === 'review' ? 'active' : ''}
+          disabled={!practiceSession.isFinished}
+          onclick={() => (currentView = 'summary')}>Summary</button
+        >
       </div>
     {/if}
   </header>
@@ -57,19 +64,19 @@
       <div class="view-header">
         <h1>Practice Time</h1>
       </div>
-      <RoundSummary 
-        session={practiceSession} 
-        onPlayAgain={startRound} 
-        onChangeSettings={goToSettings} 
-        onReviewAnswers={() => currentView = 'review'} 
+      <RoundSummary
+        session={practiceSession}
+        onPlayAgain={startRound}
+        onChangeSettings={goToSettings}
+        onReviewAnswers={() => (currentView = 'review')}
       />
     {:else if currentView === 'review'}
       <div class="view-header">
         <h1>Review Answers</h1>
       </div>
-      <ReviewAnswers 
+      <ReviewAnswers
         session={practiceSession}
-        onBackToSummary={() => currentView = 'summary'}
+        onBackToSummary={() => (currentView = 'summary')}
         onRestartPractice={startRound}
       />
     {/if}
@@ -112,7 +119,7 @@
     font-size: 1.5rem;
     color: #2c3e50;
     cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   }
 
   .nav-tabs {
@@ -136,7 +143,7 @@
   .nav-tabs button.active {
     background: white;
     color: #64d2c1;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   }
 
   .content {
@@ -144,7 +151,7 @@
     background: white;
     margin: 0 2rem 2rem;
     border-radius: 2rem;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -177,14 +184,5 @@
     box-shadow: 0 8px 15px rgba(100, 210, 193, 0.4);
     width: 100%;
     max-width: 600px;
-  }
-
-  .placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    gap: 1rem;
   }
 </style>

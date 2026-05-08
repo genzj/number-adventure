@@ -1,5 +1,5 @@
 import { generateProblem } from './generator';
-import type { PracticeSettings, Problem, RoundResult, Score } from './types';
+import type { PracticeSettings, Problem, RoundResult } from './types';
 
 export class PracticeSession {
   settings = $state<PracticeSettings>({
@@ -15,7 +15,7 @@ export class PracticeSession {
   showAnswer = $state(false);
 
   constructor() {
-    // Load from local storage if exists? 
+    // Load from local storage if exists?
     // For now just defaults
   }
 
@@ -34,7 +34,7 @@ export class PracticeSession {
 
   recordResult(result: 'correct' | 'incorrect') {
     if (!this.currentRound) return;
-    
+
     const problem = this.currentRound.problems[this.currentIndex];
     problem.userResult = result;
 
@@ -43,7 +43,7 @@ export class PracticeSession {
     } else {
       this.currentRound.score.incorrect++;
     }
-    
+
     this.currentRound.score.percentage = Math.round(
       (this.currentRound.score.correct / (this.currentIndex + 1)) * 100
     );
@@ -62,7 +62,7 @@ export class PracticeSession {
 
   get isFinished() {
     if (!this.currentRound) return false;
-    return this.currentRound.problems.every(p => p.userResult !== undefined);
+    return this.currentRound.problems.every((p) => p.userResult !== undefined);
   }
 }
 

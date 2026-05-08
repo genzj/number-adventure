@@ -18,7 +18,7 @@ describe('Settings.svelte (JSDOM)', () => {
 
   it('should render all practice types', () => {
     render(Settings, { settings: dummySettings });
-    
+
     expect(screen.getByText('Addition')).toBeInTheDocument();
     expect(screen.getByText('Subtraction')).toBeInTheDocument();
     expect(screen.getByText('Multiplication')).toBeInTheDocument();

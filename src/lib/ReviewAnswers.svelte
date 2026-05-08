@@ -1,34 +1,39 @@
 <script lang="ts">
   import type { PracticeSession } from './session.svelte';
 
-  let { session, onBackToSummary, onRestartPractice }: 
-      { session: PracticeSession, onBackToSummary?: () => void, onRestartPractice?: () => void } = $props();
+  let {
+    session,
+    onBackToSummary,
+    onRestartPractice
+  }: { session: PracticeSession; onBackToSummary?: () => void; onRestartPractice?: () => void } =
+    $props();
 
   type Filter = 'all' | 'correct' | 'incorrect';
   let currentFilter = $state<Filter>('all');
 
   const problems = $derived(session.currentRound?.problems || []);
-  
-  const filteredProblems = $derived(problems.filter(p => {
-    if (currentFilter === 'all') return true;
-    return p.userResult === currentFilter;
-  }));
+
+  const filteredProblems = $derived(
+    problems.filter((p) => {
+      if (currentFilter === 'all') return true;
+      return p.userResult === currentFilter;
+    })
+  );
 </script>
 
 <div class="review-container">
   <div class="filter-tabs">
-    <button 
-      class={currentFilter === 'all' ? 'active' : ''} 
-      onclick={() => currentFilter = 'all'}
-    >All</button>
-    <button 
-      class={currentFilter === 'correct' ? 'active' : ''} 
-      onclick={() => currentFilter = 'correct'}
-    >Correct</button>
-    <button 
-      class={currentFilter === 'incorrect' ? 'active' : ''} 
-      onclick={() => currentFilter = 'incorrect'}
-    >Incorrect</button>
+    <button class={currentFilter === 'all' ? 'active' : ''} onclick={() => (currentFilter = 'all')}
+      >All</button
+    >
+    <button
+      class={currentFilter === 'correct' ? 'active' : ''}
+      onclick={() => (currentFilter = 'correct')}>Correct</button
+    >
+    <button
+      class={currentFilter === 'incorrect' ? 'active' : ''}
+      onclick={() => (currentFilter = 'incorrect')}>Incorrect</button
+    >
   </div>
 
   <div class="problems-list">
@@ -42,10 +47,12 @@
           {/if}
         </div>
         <div class="expression">
-          {problem.left} {problem.operator} {problem.right} <span class="equals">= {problem.answer}</span>
+          {problem.left}
+          {problem.operator}
+          {problem.right} <span class="equals">= {problem.answer}</span>
         </div>
         <div class="user-answer-label">
-          YOUR ANSWER<br/>
+          YOUR ANSWER<br />
           <span class="user-answer-value">
             {#if problem.userResult === 'correct'}
               {problem.answer}
@@ -61,12 +68,8 @@
   </div>
 
   <div class="actions">
-    <button class="secondary-btn" onclick={onBackToSummary}>
-      ← Back to Summary
-    </button>
-    <button class="primary-btn" onclick={onRestartPractice}>
-      ⟳ Restart Practice
-    </button>
+    <button class="secondary-btn" onclick={onBackToSummary}> ← Back to Summary </button>
+    <button class="primary-btn" onclick={onRestartPractice}> ⟳ Restart Practice </button>
   </div>
 </div>
 
@@ -87,7 +90,7 @@
     padding: 0.5rem;
     border-radius: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   }
 
   .filter-tabs button {
@@ -150,7 +153,7 @@
   .problem-item.correct .icon {
     border: 2px solid #64d2c1;
   }
-  
+
   .correct-icon {
     color: #64d2c1;
   }

@@ -13,12 +13,12 @@ describe('ReviewAnswers.svelte (JSDOM)', () => {
     const session = new PracticeSession();
     session.settings.questionCount = 3;
     session.startNewRound(); // 3 questions
-    
+
     if (session.currentRound) {
       // Mock results: 2 correct, 1 incorrect
       session.currentRound.problems[0].userResult = 'correct';
       session.currentRound.problems[0].answer = 10;
-      
+
       session.currentRound.problems[1].userResult = 'incorrect';
       session.currentRound.problems[1].answer = 20;
 
@@ -31,7 +31,7 @@ describe('ReviewAnswers.svelte (JSDOM)', () => {
   it('should render all answered questions initially', () => {
     const session = setupSession();
     const { container } = render(ReviewAnswers, { session });
-    
+
     // We expect to see the answers for the 3 answered questions
     const problemItems = container.querySelectorAll('.problem-item');
     expect(problemItems.length).toBe(3);

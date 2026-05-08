@@ -32,13 +32,13 @@ describe('Problem Generator Utilities', () => {
         allowCarrying: false,
         questionCount: 1
       };
-      
+
       // Run many times to ensure randomness doesn't accidentally pass
       for (let i = 0; i < 100; i++) {
         const problem = generateProblem(settings);
         const leftStr = problem.left.toString().padStart(2, '0');
         const rightStr = problem.right.toString().padStart(2, '0');
-        
+
         for (let digit = 0; digit < 2; digit++) {
           const l = parseInt(leftStr[digit]);
           const r = parseInt(rightStr[digit]);
@@ -55,12 +55,12 @@ describe('Problem Generator Utilities', () => {
         allowCarrying: false,
         questionCount: 1
       };
-      
+
       for (let i = 0; i < 100; i++) {
         const problem = generateProblem(settings);
         const leftStr = problem.left.toString().padStart(2, '0');
         const rightStr = problem.right.toString().padStart(2, '0');
-        
+
         expect(problem.left).toBeGreaterThanOrEqual(problem.right); // No negative answers
 
         for (let digit = 0; digit < 2; digit++) {
@@ -79,7 +79,7 @@ describe('Problem Generator Utilities', () => {
         allowCarrying: false,
         questionCount: 1
       };
-      
+
       for (let i = 0; i < 100; i++) {
         const problem = generateProblem(settings);
         expect(problem.left * problem.right).toBeLessThan(10);
@@ -94,7 +94,7 @@ describe('Problem Generator Utilities', () => {
         allowCarrying: true,
         questionCount: 1
       };
-      
+
       let foundCarrying = false;
       for (let i = 0; i < 200; i++) {
         const problem = generateProblem(settings);
@@ -107,25 +107,25 @@ describe('Problem Generator Utilities', () => {
     });
 
     it('should allow borrowing in subtraction when enabled', () => {
-        const settings: PracticeSettings = {
-          practiceType: 'subtraction',
-          topDigits: 2,
-          bottomDigits: 2,
-          allowCarrying: true,
-          questionCount: 1
-        };
-        
-        let foundBorrowing = false;
-        for (let i = 0; i < 500; i++) {
-          const problem = generateProblem(settings);
-          const leftStr = problem.left.toString().padStart(2, '0');
-          const rightStr = problem.right.toString().padStart(2, '0');
-          if (parseInt(leftStr[1]) < parseInt(rightStr[1])) {
-            foundBorrowing = true;
-            break;
-          }
+      const settings: PracticeSettings = {
+        practiceType: 'subtraction',
+        topDigits: 2,
+        bottomDigits: 2,
+        allowCarrying: true,
+        questionCount: 1
+      };
+
+      let foundBorrowing = false;
+      for (let i = 0; i < 500; i++) {
+        const problem = generateProblem(settings);
+        const leftStr = problem.left.toString().padStart(2, '0');
+        const rightStr = problem.right.toString().padStart(2, '0');
+        if (parseInt(leftStr[1]) < parseInt(rightStr[1])) {
+          foundBorrowing = true;
+          break;
         }
-        expect(foundBorrowing).toBe(true);
-      });
+      }
+      expect(foundBorrowing).toBe(true);
+    });
   });
 });

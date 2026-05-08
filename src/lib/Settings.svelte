@@ -3,12 +3,18 @@
 
   let { settings = $bindable() }: { settings: PracticeSettings } = $props();
 
-  const practiceTypes: { value: PracticeType; label: string; icon: string; description: string }[] = [
-    { value: 'addition', label: 'Addition', icon: '+', description: 'Putting numbers together' },
-    { value: 'subtraction', label: 'Subtraction', icon: '−', description: 'Taking numbers away' },
-    { value: 'multiplication', label: 'Multiplication', icon: '×', description: 'Adding groups together' },
-    { value: 'division', label: 'Division', icon: '÷', description: 'Sharing equally' }
-  ];
+  const practiceTypes: { value: PracticeType; label: string; icon: string; description: string }[] =
+    [
+      { value: 'addition', label: 'Addition', icon: '+', description: 'Putting numbers together' },
+      { value: 'subtraction', label: 'Subtraction', icon: '−', description: 'Taking numbers away' },
+      {
+        value: 'multiplication',
+        label: 'Multiplication',
+        icon: '×',
+        description: 'Adding groups together'
+      },
+      { value: 'division', label: 'Division', icon: '÷', description: 'Sharing equally' }
+    ];
 
   const digitOptions = [1, 2, 3];
   const questionCountOptions = [5, 10, 15, 20];
@@ -18,10 +24,10 @@
   <section class="practice-type">
     <h2 class="section-title"><span>1</span> Choose Practice Type</h2>
     <div class="grid-options">
-      {#each practiceTypes as type}
-        <button 
+      {#each practiceTypes as type (type.value)}
+        <button
           class="option-card {settings.practiceType === type.value ? 'selected' : ''}"
-          onclick={() => settings.practiceType = type.value}
+          onclick={() => (settings.practiceType = type.value)}
         >
           <div class="icon-box">{type.icon}</div>
           <div class="text-box">
@@ -44,11 +50,11 @@
         <span class="description">How big is the first number?</span>
       </div>
       <div class="segmented-control">
-        {#each digitOptions as opt}
-          <button 
+        {#each digitOptions as opt (opt)}
+          <button
             class={settings.topDigits === opt ? 'active' : ''}
-            onclick={() => settings.topDigits = opt}
-          >{opt}</button>
+            onclick={() => (settings.topDigits = opt)}>{opt}</button
+          >
         {/each}
       </div>
     </div>
@@ -59,11 +65,11 @@
         <span class="description">How big is the second number?</span>
       </div>
       <div class="segmented-control">
-        {#each digitOptions as opt}
-          <button 
+        {#each digitOptions as opt (opt)}
+          <button
             class={settings.bottomDigits === opt ? 'active' : ''}
-            onclick={() => settings.bottomDigits = opt}
-          >{opt}</button>
+            onclick={() => (settings.bottomDigits = opt)}>{opt}</button
+          >
         {/each}
       </div>
     </div>
@@ -73,13 +79,16 @@
         <div class="rule-label">
           <div class="icon-toggle">⇌</div>
           <div class="text-box">
-              <span class="label">Carrying / Borrowing</span>
-              <span class="description">Include problems that require carrying (addition) or borrowing (subtraction).</span>
+            <span class="label">Carrying / Borrowing</span>
+            <span class="description"
+              >Include problems that require carrying (addition) or borrowing (subtraction).</span
+            >
           </div>
         </div>
-        <button 
+        <button
+          aria-label="Toggle Carrying or Borrowing"
           class="toggle-switch {settings.allowCarrying ? 'on' : 'off'}"
-          onclick={() => settings.allowCarrying = !settings.allowCarrying}
+          onclick={() => (settings.allowCarrying = !settings.allowCarrying)}
         >
           <div class="thumb"></div>
         </button>
@@ -90,11 +99,11 @@
   <section class="question-count">
     <h2 class="section-title"><span>3</span> How Many Questions?</h2>
     <div class="segmented-control full-width">
-      {#each questionCountOptions as opt}
-        <button 
+      {#each questionCountOptions as opt (opt)}
+        <button
           class={settings.questionCount === opt ? 'active' : ''}
-          onclick={() => settings.questionCount = opt}
-        >{opt}</button>
+          onclick={() => (settings.questionCount = opt)}>{opt}</button
+        >
       {/each}
     </div>
   </section>
@@ -205,7 +214,8 @@
     font-size: 0.8rem;
   }
 
-  .rule-row, .toggle-row {
+  .rule-row,
+  .toggle-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -240,7 +250,7 @@
   .segmented-control button.active {
     background: #64d2c1;
     color: white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
   .toggle-row {

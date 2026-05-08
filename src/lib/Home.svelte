@@ -8,9 +8,9 @@
       <!-- Mascot image placeholder -->
       <img src="/src/lib/assets/favicon.svg" alt="Math Owl" class="owl-img" />
     </div>
-    <h1>Welcome to <br/><span>Math Adventures!</span></h1>
+    <h1>Welcome to <br /><span>Math Adventures!</span></h1>
     <p>Let's practice math and have fun! Tap the big button below to begin your journey.</p>
-    
+
     <button class="start-btn" onclick={startPractice}>
       <span class="arrow">→</span>
     </button>
@@ -31,7 +31,7 @@
     background: white;
     padding: 3rem;
     border-radius: 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     max-width: 500px;
     width: 100%;
   }
