@@ -1,13 +1,13 @@
 # Implementation Plan - Implement Core Practice Logic and Settings
 
-## Phase 1: Core State & Utilities
+## Phase 1: Core State & Utilities [checkpoint: ca43a9e]
 - [x] Task: Define TypeScript interfaces for `PracticeSettings`, `Problem`, and `RoundResult`. (6f29fb9)
 - [x] Task: Implement math problem generation logic. (0decac3)
     - [x] Add utility for generating random numbers with specific digit counts. (309)
     - [x] Add logic for addition/multiplication carrying constraints. (6f29fb9)
     - [x] Add logic for subtraction borrowing constraints. (6f29fb9)
 - [x] Task: Unit tests for problem generator. (0decac3)
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Core State & Utilities' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Core State & Utilities' (Protocol in workflow.md) (ca43a9e)
 
 ## Phase 2: Settings View
 - [ ] Task: Implement the Settings screen UI components.
