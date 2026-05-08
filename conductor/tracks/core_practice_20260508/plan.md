@@ -1,0 +1,32 @@
+# Implementation Plan - Implement Core Practice Logic and Settings
+
+## Phase 1: Core State & Utilities
+- [ ] Task: Define TypeScript interfaces for `PracticeSettings`, `Problem`, and `RoundResult`.
+- [ ] Task: Implement math problem generation logic.
+    - [ ] Add utility for generating random numbers with specific digit counts.
+    - [ ] Add logic for addition/multiplication carrying constraints.
+    - [ ] Add logic for subtraction borrowing constraints.
+- [ ] Task: Unit tests for problem generator.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Core State & Utilities' (Protocol in workflow.md)
+
+## Phase 2: Settings View
+- [ ] Task: Implement the Settings screen UI components.
+    - [ ] Practice type selector.
+    - [ ] Number rules (digit counts, carrying toggle).
+    - [ ] Question count selection.
+- [ ] Task: Connect UI to reactive state using Svelte runes.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md)
+
+## Phase 3: Exercise Interaction
+- [ ] Task: Implement the Practice view.
+    - [ ] Question display (e.g., "12 + 5 =").
+    - [ ] "Show Answer" workflow.
+    - [ ] Correct/Incorrect recording buttons.
+- [ ] Task: Implement round progress tracking (e.g., "Question 3 of 10").
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Exercise Interaction' (Protocol in workflow.md)
+
+## Phase 4: Summary & Review
+- [ ] Task: Implement the Round Summary view with score gauge and stats.
+- [ ] Task: Implement the Review Answers view with filtering (All/Correct/Incorrect).
+- [ ] Task: Implement "Play Again" and "Change Settings" navigation.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Summary & Review' (Protocol in workflow.md)
