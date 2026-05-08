@@ -14,7 +14,7 @@
     - [x] Practice type selector. (ca43a9e)
     - [x] Number rules (digit counts, carrying toggle). (ca43a9e)
     - [x] Question count selection. (ca43a9e)
-- [~] Task: Connect UI to reactive state using Svelte runes.
+- [x] Task: Connect UI to reactive state using Svelte runes. (b960044)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md)
 
 ## Phase 3: Exercise Interaction
