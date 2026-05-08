@@ -1,10 +1,17 @@
 <script lang="ts">
   import Home from '$lib/Home.svelte';
   import Settings from '$lib/Settings.svelte';
+  import Practice from '$lib/Practice.svelte';
   import { practiceSession } from '$lib/session.svelte';
 
   type View = 'home' | 'settings' | 'exercise' | 'summary';
   let currentView = $state<View>('home');
+
+  $effect(() => {
+    if (practiceSession.isFinished && currentView === 'exercise') {
+      currentView = 'summary';
+    }
+  });
 
   function goToSettings() {
     currentView = 'settings';
@@ -23,7 +30,7 @@
       <div class="nav-tabs">
         <button class={currentView === 'home' ? 'active' : ''} onclick={() => currentView = 'home'}>Home</button>
         <button class={currentView === 'settings' ? 'active' : ''} onclick={() => currentView = 'settings'}>Settings</button>
-        <button class={currentView === 'summary' ? 'active' : ''} disabled={!practiceSession.isFinished}>Summary</button>
+        <button class={currentView === 'summary' ? 'active' : ''} disabled={!practiceSession.isFinished} onclick={() => currentView = 'summary'}>Summary</button>
       </div>
     {/if}
   </header>
@@ -43,10 +50,14 @@
       <div class="view-header">
         <h1>Practice Time</h1>
       </div>
-      <!-- Exercise view will be implemented in Phase 3 -->
+      <Practice session={practiceSession} />
+    {:else if currentView === 'summary'}
+      <div class="view-header">
+        <h1>Practice Time</h1>
+      </div>
       <div class="placeholder">
-        Exercise view placeholder
-        <button onclick={() => currentView = 'settings'}>Back to settings</button>
+        Summary view placeholder
+        <button class="primary-btn" onclick={() => currentView = 'settings'}>Play Again!</button>
       </div>
     {/if}
   </div>

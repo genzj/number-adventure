@@ -18,7 +18,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md) (d171670)
 
 ## Phase 3: Exercise Interaction
-- [ ] Task: Implement the Practice view.
+- [~] Task: Implement the Practice view.
     - [ ] Question display (e.g., "12 + 5 =").
     - [ ] "Show Answer" workflow.
     - [ ] Correct/Incorrect recording buttons.
