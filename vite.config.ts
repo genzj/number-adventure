@@ -24,6 +24,20 @@ export default defineConfig({
 			{
 				extends: './vite.config.ts',
 				test: {
+					name: 'jsdom',
+					environment: 'jsdom',
+					include: ['src/**/*.spec.ts'],
+					exclude: ['src/**/*.svelte.spec.ts', 'src/lib/server/**'],
+					browser: { enabled: false },
+					server: { deps: { inline: [/@testing-library\/svelte/] } }
+				},
+				resolve: {
+					conditions: ['browser']
+				}
+			},
+			{
+				extends: './vite.config.ts',
+				test: {
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}'],

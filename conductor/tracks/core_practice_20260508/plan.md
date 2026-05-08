@@ -10,11 +10,11 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Core State & Utilities' (Protocol in workflow.md) (ca43a9e)
 
 ## Phase 2: Settings View
-- [ ] Task: Implement the Settings screen UI components.
-    - [ ] Practice type selector.
-    - [ ] Number rules (digit counts, carrying toggle).
-    - [ ] Question count selection.
-- [ ] Task: Connect UI to reactive state using Svelte runes.
+- [x] Task: Implement the Settings screen UI components. (ca43a9e)
+    - [x] Practice type selector. (ca43a9e)
+    - [x] Number rules (digit counts, carrying toggle). (ca43a9e)
+    - [x] Question count selection. (ca43a9e)
+- [~] Task: Connect UI to reactive state using Svelte runes.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md)
 
 ## Phase 3: Exercise Interaction
