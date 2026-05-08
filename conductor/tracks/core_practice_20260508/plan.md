@@ -17,13 +17,13 @@
 - [x] Task: Connect UI to reactive state using Svelte runes. (b960044)
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Settings View' (Protocol in workflow.md) (d171670)
 
-## Phase 3: Exercise Interaction
+## Phase 3: Exercise Interaction [checkpoint: 881aa39]
 - [x] Task: Implement the Practice view. (abd8e40)
     - [x] Question display (e.g., "12 + 5 ="). (abd8e40)
     - [x] "Show Answer" workflow. (abd8e40)
     - [x] Correct/Incorrect recording buttons. (abd8e40)
 - [x] Task: Implement round progress tracking (e.g., "Question 3 of 10"). (abd8e40)
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Exercise Interaction' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Exercise Interaction' (Protocol in workflow.md) (881aa39)
 
 ## Phase 4: Summary & Review
 - [ ] Task: Implement the Round Summary view with score gauge and stats.
