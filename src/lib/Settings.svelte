@@ -68,21 +68,23 @@
       </div>
     </div>
 
-    <div class="toggle-row">
-      <div class="rule-label">
-        <div class="icon-toggle">⇌</div>
-        <div class="text-box">
-            <span class="label">Carrying / Borrowing</span>
-            <span class="description">Include problems that require carrying (addition) or borrowing (subtraction).</span>
+    {#if settings.practiceType !== 'division'}
+      <div class="toggle-row">
+        <div class="rule-label">
+          <div class="icon-toggle">⇌</div>
+          <div class="text-box">
+              <span class="label">Carrying / Borrowing</span>
+              <span class="description">Include problems that require carrying (addition) or borrowing (subtraction).</span>
+          </div>
         </div>
+        <button 
+          class="toggle-switch {settings.allowCarrying ? 'on' : 'off'}"
+          onclick={() => settings.allowCarrying = !settings.allowCarrying}
+        >
+          <div class="thumb"></div>
+        </button>
       </div>
-      <button 
-        class="toggle-switch {settings.allowCarrying ? 'on' : 'off'}"
-        onclick={() => settings.allowCarrying = !settings.allowCarrying}
-      >
-        <div class="thumb"></div>
-      </button>
-    </div>
+    {/if}
   </section>
 
   <section class="question-count">

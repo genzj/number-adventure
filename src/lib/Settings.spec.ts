@@ -39,4 +39,10 @@ describe('Settings.svelte (JSDOM)', () => {
     expect(screen.getByText('15')).toBeInTheDocument();
     expect(screen.getByText('20')).toBeInTheDocument();
   });
+
+  it('should hide Carrying/Borrowing for division', () => {
+    const divisionSettings = { ...dummySettings, practiceType: 'division' as const };
+    render(Settings, { settings: divisionSettings });
+    expect(screen.queryByText('Carrying / Borrowing')).not.toBeInTheDocument();
+  });
 });
