@@ -2,9 +2,11 @@
   import Home from '$lib/Home.svelte';
   import Settings from '$lib/Settings.svelte';
   import Practice from '$lib/Practice.svelte';
+  import RoundSummary from '$lib/RoundSummary.svelte';
+  import ReviewAnswers from '$lib/ReviewAnswers.svelte';
   import { practiceSession } from '$lib/session.svelte';
 
-  type View = 'home' | 'settings' | 'exercise' | 'summary';
+  type View = 'home' | 'settings' | 'exercise' | 'summary' | 'review';
   let currentView = $state<View>('home');
 
   $effect(() => {
@@ -30,7 +32,7 @@
       <div class="nav-tabs">
         <button class={currentView === 'home' ? 'active' : ''} onclick={() => currentView = 'home'}>Home</button>
         <button class={currentView === 'settings' ? 'active' : ''} onclick={() => currentView = 'settings'}>Settings</button>
-        <button class={currentView === 'summary' ? 'active' : ''} disabled={!practiceSession.isFinished} onclick={() => currentView = 'summary'}>Summary</button>
+        <button class={currentView === 'summary' || currentView === 'review' ? 'active' : ''} disabled={!practiceSession.isFinished} onclick={() => currentView = 'summary'}>Summary</button>
       </div>
     {/if}
   </header>
@@ -55,10 +57,21 @@
       <div class="view-header">
         <h1>Practice Time</h1>
       </div>
-      <div class="placeholder">
-        Summary view placeholder
-        <button class="primary-btn" onclick={() => currentView = 'settings'}>Play Again!</button>
+      <RoundSummary 
+        session={practiceSession} 
+        onPlayAgain={startRound} 
+        onChangeSettings={goToSettings} 
+        onReviewAnswers={() => currentView = 'review'} 
+      />
+    {:else if currentView === 'review'}
+      <div class="view-header">
+        <h1>Review Answers</h1>
       </div>
+      <ReviewAnswers 
+        session={practiceSession}
+        onBackToSummary={() => currentView = 'summary'}
+        onRestartPractice={startRound}
+      />
     {/if}
   </div>
 </main>
