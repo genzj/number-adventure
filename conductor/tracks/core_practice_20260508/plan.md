@@ -25,8 +25,8 @@
 - [x] Task: Implement round progress tracking (e.g., "Question 3 of 10"). (abd8e40)
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Exercise Interaction' (Protocol in workflow.md) (881aa39)
 
-## Phase 4: Summary & Review
+## Phase 4: Summary & Review [checkpoint: 6da9985]
 - [x] Task: Implement the Round Summary view with score gauge and stats. (c7878c3)
 - [x] Task: Implement the Review Answers view with filtering (All/Correct/Incorrect). (c7878c3)
 - [x] Task: Implement "Play Again" and "Change Settings" navigation. (c7878c3)
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Summary & Review' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Summary & Review' (Protocol in workflow.md) (6da9985)
